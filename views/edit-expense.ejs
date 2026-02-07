@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Expense - Budget Tracker</title>
+  <style>
+    :root { --primary: #2ecc71; --dark: #2c3e50; --light: #f5f6fa; --danger: #e74c3c; --shadow: 0 2px 10px rgba(0,0,0,0.1); } * { margin: 0; padding: 0; box-sizing: border-box; } body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; background-color: var(--light); color: var(--dark); } nav { background-color: white; padding: 1rem 0; box-shadow: var(--shadow); position: sticky; top: 0; z-index: 100; } .nav-content { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; } .nav-brand { font-size: 1.5rem; font-weight: bold; color: var(--primary); } .nav-links { display: flex; gap: 2rem; } nav a { color: var(--dark); text-decoration: none; font-weight: 500; padding: 0.5rem 1rem; border-radius: 6px; transition: all 0.3s ease; } nav a:hover { background-color: var(--primary); color: white; } .container { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; } .card { background: white; border-radius: 12px; padding: 2rem; box-shadow: var(--shadow); } h2 { color: var(--dark); margin-bottom: 1.5rem; font-size: 1.5rem; text-align: center; } .form-group { margin-bottom: 1.5rem; } label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--dark); } input, select { width: 100%; padding: 1rem; border: 2px solid #e1e1e1; border-radius: 8px; font-size: 1rem; transition: all 0.3s ease; } input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.1); } .form-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; } .btn { padding: 1rem; border-radius: 8px; font-size: 1rem; font-weight: 500; text-align: center; text-decoration: none; transition: all 0.3s ease; border: none; cursor: pointer; } .save-btn { background-color: var(--primary); color: white; } .cancel-btn { background-color: #95a5a6; color: white; display: flex; align-items: center; justify-content: center; } .btn:hover { opacity: 0.9; transform: translateY(-1px); } @media (max-width: 768px) { .nav-content { flex-direction: column; gap: 1rem; text-align: center; } .nav-links { flex-wrap: wrap; justify-content: center; } .container { margin: 1rem auto; } .card { padding: 1.5rem; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-content">
+      <div class="nav-brand">Budget Tracker</div>
+      <div class="nav-links">
+        <a href="/Home">Home</a>
+        <a href="/budget">Set Budget</a>
+        <a href="/expense">Add Expense</a>
+        <a href="/summaryExpense">Summary</a>
+        <a href="/filteredExpense">Filter</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h2>Edit Expense</h2>
+      <form action="/updateExpense/<%= expense._id %>" method="POST">
+        <div class="form-group">
+          <label for="description">Description</label>
+          <input 
+            type="text" 
+            id="description" 
+            name="description" 
+            value="<%= expense.description %>" 
+            placeholder="Brief description of the expense"
+            required
+          >
+        </div>
+        
+        <div class="form-group">
+          <label for="amount">Amount (₹)</label>
+          <input 
+            type="number" 
+            id="amount" 
+            name="amount" 
+            value="<%= expense.amount %>" 
+            required 
+            min="0" 
+            step="0.01"
+          >
+        </div>
+        
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="category" name="category" required>
+            <option value="Food" <%= expense.category === "Food" ? "selected" : "" %>>Food</option>
+            <option value="Housing" <%= expense.category === "Housing" ? "selected" : "" %>>Housing</option>
+            <option value="Transportation" <%= expense.category === "Transportation" ? "selected" : "" %>>Transportation</option>
+            <option value="Utilities" <%= expense.category === "Utilities" ? "selected" : "" %>>Utilities</option>
+            <option value="Entertainment" <%= expense.category === "Entertainment" ? "selected" : "" %>>Entertainment</option>
+            <option value="Healthcare" <%= expense.category === "Healthcare" ? "selected" : "" %>>Healthcare</option>
+            <option value="Education" <%= expense.category === "Education" ? "selected" : "" %>>Education</option>
+            <option value="Shopping" <%= expense.category === "Shopping" ? "selected" : "" %>>Shopping</option>
+            <option value="Other" <%= expense.category === "Other" ? "selected" : "" %>>Other</option>
+          </select>
+        </div>
+        
+        <div class="form-actions">
+          <button type="submit" class="btn save-btn">Save Changes</button>
+          <a href="/summaryExpense" class="btn cancel-btn">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

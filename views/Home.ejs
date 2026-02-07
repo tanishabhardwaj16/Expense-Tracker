@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget Tracker - Home</title>
+  <style>
+    :root {
+      --primary: #2ecc71;
+      --dark: #2c3e50;
+      --light: #f5f6fa;
+      --danger: #e74c3c;
+      --shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      background-color: var(--light);
+      color: var(--dark);
+    }
+
+    nav {
+      background-color: white;
+      padding: 1rem 0;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-brand {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+
+    .budget-overview {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+
+    .budget-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .budget-item {
+      text-align: center;
+      padding: 1.5rem;
+      border-radius: 8px;
+      background: var(--light);
+    }
+
+    .budget-item p:first-child {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 0.5rem;
+    }
+
+    .budget-item p:last-child {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--dark);
+    }
+
+    .remaining-positive {
+      color: var(--primary) !important;
+    }
+
+    .remaining-negative {
+      color: var(--danger) !important;
+    }
+
+    .expense-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .expense-item {
+      background: white;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.3s ease;
+    }
+
+    .expense-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .expense-details {
+      flex: 1;
+    }
+
+    .expense-description {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .expense-meta {
+      display: flex;
+      gap: 1.5rem;
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    .expense-actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn {
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .edit-btn {
+      background-color: #3498db;
+      color: white;
+    }
+
+    .delete-btn {
+      background-color: var(--danger);
+      color: white;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    h2 {
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-content {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .budget-details {
+        grid-template-columns: 1fr;
+      }
+
+      .expense-item {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .expense-actions {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-content">
+      <div class="nav-brand">Budget Tracker</div>
+      <div class="nav-links">
+        <a href="/Home">Home</a>
+        <a href="/budget">Set Budget</a>
+        <a href="/expense">Add Expense</a>
+        <a href="/summaryExpense">Summary</a>
+        <a href="/filteredExpense">Filter</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="budget-overview">
+      <h2>Budget Overview</h2>
+      <div class="budget-details">
+        <div class="budget-item">
+          <p>Monthly Budget</p>
+          <p>₹<%= budget %></p>
+        </div>
+        <div class="budget-item">
+          <p>Total Expenses</p>
+          <p>₹<%= total %></p>
+        </div>
+        <div class="budget-item">
+          <p>Remaining Budget</p>
+          <p class="<%= remaining < 0 ? 'remaining-negative' : 'remaining-positive' %>">
+            ₹<%= remaining %>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="recent-expenses">
+      <h2>Recent Expenses</h2>
+      <div class="expense-list">
+        <% expenses.forEach(expense => { %>
+        <div class="expense-item">
+          <div class="expense-details">
+            <p class="expense-description"><%= expense.description %></p>
+            <div class="expense-meta">
+              <span>Category: <%= expense.category %></span>
+              <span>Amount: ₹<%= expense.amount %></span>
+              <span>Date: <%= expense.date %></span>
+            </div>
+          </div>
+          <div class="expense-actions">
+            <a href="/editExpense/<%= expense._id %>" class="btn edit-btn">Edit</a>
+            <a href="/deleteExpense/<%= expense._id %>" class="btn delete-btn" onclick="return confirm('Are you sure?')">Delete</a>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
